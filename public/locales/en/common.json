@@ -153,6 +153,8 @@
   "auth": {
     "continue_with": "Continue with {provider}",
     "email_placeholder": "Enter your email",
+    "local_name_placeholder": "Display name (optional, new accounts)",
+    "local_sign_in": "Sign in without password",
     "no_providers_configured": "No authentication providers configured",
     "no_providers_instructions": "Please configure at least one authentication provider to sign in. See the",
     "otp_sent": "We have sent an email with the OTP. Please check your inbox and click the link in the email to sign in.",

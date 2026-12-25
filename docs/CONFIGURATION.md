@@ -60,6 +60,8 @@ If your deployment sits behind a NAT/firewall/proxy that can silently drop idle 
 - `NEXTAUTH_URL`: Canonical app URL (used for callbacks and absolute URLs).
 - `NEXTAUTH_URL_INTERNAL`: Optional internal URL for server-side calls when the app cannot reach `NEXTAUTH_URL`.
 
+- `ENABLE_LOCAL_AUTH`: Default `false`. Sign in with only an email address and **no password**. Anyone who can reach the instance can sign in as any user, so only enable it on a trusted private network. See [AUTHENTICATION](AUTHENTICATION.md#local-sign-in-no-password).
+
 At least one provider must be configured. SplitPro does not support username/password.
 
 ### App behavior

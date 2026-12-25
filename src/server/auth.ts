@@ -10,6 +10,7 @@ import KeycloakProvider from 'next-auth/providers/keycloak';
 import { env } from '~/env';
 import { db } from '~/server/db';
 import { sanitiseAdapterAccount } from '~/server/authAccount';
+import { localAuthJwtCallback, localAuthJwtOptions, localAuthProvider } from '~/server/localAuth';
 import { parseEnvBoolean } from '~/utils/env';
 
 import { mailServerConfig, sendSignUpEmail } from './mailer';
@@ -149,7 +150,9 @@ export const authOptions: NextAuthOptions = {
 
       return true;
     },
+    ...(env.ENABLE_LOCAL_AUTH ? { jwt: localAuthJwtCallback } : {}),
   },
+  ...(env.ENABLE_LOCAL_AUTH ? { jwt: localAuthJwtOptions } : {}),
   adapter: SplitProPrismaAdapter(db),
   providers: getProviders(),
   events: {
@@ -295,6 +298,10 @@ function getProviders() {
     }>);
   }
 
+  if (env.ENABLE_LOCAL_AUTH) {
+    providersList.push(localAuthProvider());
+  }
+
   return providersList;
 }
 
@@ -313,6 +320,12 @@ export function validateAuthEnv() {
     if (env.OAUTH_AUTO_REDIRECT && (1 !== oauthProviders.length || 1 !== providers.length)) {
       console.warn(
         'OAUTH_AUTO_REDIRECT is enabled, but automatic redirection will not happen until exactly one OAuth provider and no other authentication providers are configured.',
+      );
+    }
+
+    if (env.ENABLE_LOCAL_AUTH) {
+      console.warn(
+        'ENABLE_LOCAL_AUTH is enabled: anyone who can reach this instance can sign in as any user without a password. Do not expose it to the internet.',
       );
     }
 

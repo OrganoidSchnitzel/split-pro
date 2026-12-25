@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
+import { LocalSignInForm } from '~/components/Auth/LocalSignInForm';
 import { LanguageSelector } from '~/components/LanguageSelector';
 import { Button } from '~/components/ui/button';
 import {
@@ -180,6 +181,9 @@ const Home: NextPage<{
     [t],
   );
 
+  const localProvider = providers.find((provider) => 'credentials' === provider.type);
+  const remoteProviders = providers.filter((provider) => 'credentials' !== provider.type);
+
   const feedbackEmailLink = useMemo(() => `mailto:${feedbackEmail}`, [feedbackEmail]);
 
   if (showVerificationStep) {
@@ -227,7 +231,7 @@ const Home: NextPage<{
                 </div>
               ) : (
                 <>
-                  {providers
+                  {remoteProviders
                     .filter((provider) => 'email' !== provider.id)
                     .map((provider) => (
                       <Button
@@ -239,7 +243,7 @@ const Home: NextPage<{
                         {t('auth.continue_with', { provider: provider.name })}
                       </Button>
                     ))}
-                  {providers && 2 === providers.length && (
+                  {2 === remoteProviders.length && (
                     <div className="mt-6 flex w-[300px] items-center justify-between gap-2">
                       <p className="bg-background z-10 ml-[150px] -translate-x-1/2 px-4 text-sm">
                         {t('ui.or')}
@@ -272,6 +276,9 @@ const Home: NextPage<{
                       </Form>
                     </>
                   ) : null}
+                  {localProvider && (
+                    <LocalSignInForm providerId={localProvider.id} callbackUrl={callbackUrl} />
+                  )}
                 </>
               )}
               {feedbackEmail && (

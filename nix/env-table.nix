@@ -66,6 +66,11 @@ let
       type = bool;
       description = "Only allow sign-up for invited users.";
     };
+    ENABLE_LOCAL_AUTH = {
+      path = "auth.enableLocalAuth";
+      type = bool;
+      description = "Allow sign-in with only an email address and no password. Anyone who can reach the instance can sign in as any user, so only enable on trusted private networks.";
+    };
     OAUTH_AUTO_REDIRECT = {
       path = "auth.autoRedirect";
       type = bool;
